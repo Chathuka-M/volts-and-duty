@@ -39,6 +39,8 @@ const AREAS = [
   {k:"E", name:"Energy systems", color:"var(--aE)", desc:"Batteries, solar arrays and EV chargers: where power electronics meets energy storage."},
   {k:"Q", name:"Power quality", color:"var(--aQ)", desc:"What switching does to the grid: harmonics, power factor and the limits that apply."}
 ];
+/* Support button: set SUPPORT.url to your Ko-fi or Buy Me a Coffee page to show it */
+const SUPPORT = {url:"", label:"Support Volts & Duty"};
 const START = ["buck","boost","losses","pwm","harmonics","pv"];
 
 /* ---------- SVG line chart ---------- */
@@ -124,7 +126,7 @@ function home(scrollToCat){
       <h1>See how power converters <span class="grad">really</span> switch.</h1>
       <p class="lede">Hands-on labs for power electronics, from your first buck converter to grid inverters, batteries and solar. Drag a slider and the circuit re-solves instantly, with a guided tour that asks you to predict before it shows you.</p>
       <div class="cta"><a class="btn btn-primary" href="#/lab/${START[0]}">Start here: 6 labs in order ${ICON.arrow.replace('<svg','<svg width="16" height="16"')}</a><a class="btn btn-ghost" href="#/labs">Browse all ${n} labs</a></div>
-      <div class="facts"><div><b>${n}</b><span>labs</span></div><div><b>${AREAS.length}</b><span>areas</span></div><div><b>0</b><span>installs</span></div></div>
+      <div class="facts"><div><b>${n}</b><span>labs</span></div><div><b>${AREAS.length}</b><span>areas</span></div><div><b>$0</b><span>always free</span></div></div>
     </div>
     <div class="hero-viz"><span class="hv-chip"><span class="dot"></span>Buck converter · 100 kHz, slowed down</span><svg id="heroSvg" viewBox="0 0 520 330" role="img" aria-label="Animated buck converter waveforms"></svg>
       <p>The switch only turns on and off, yet the inductor current ramps smoothly and the output stays at D × V<sub>in</sub>. Every lab works like this: the picture moves because the math does.</p></div>
@@ -280,7 +282,15 @@ function about(){
   wireHeader(); window.scrollTo(0,0);
 }
 
-function wireHeader(){ const b=$("#themeBtn"); if(b) b.onclick=cycleTheme; }
+function wireHeader(){ const b=$("#themeBtn"); if(b) b.onclick=cycleTheme; supportBtn(); }
+function supportBtn(){
+  if(!SUPPORT.url) return;
+  const r=$(".top-r"); if(r && !$(".support-ico",r)){ const i=document.createElement("a"); i.className="ico-btn support-ico"; i.href=SUPPORT.url; i.target="_blank"; i.rel="noopener"; i.setAttribute("aria-label",SUPPORT.label); i.textContent="☕"; r.prepend(i); }
+  if($(".support")) return;
+  const a=document.createElement("a"); a.className="support"; a.href=SUPPORT.url; a.target="_blank"; a.rel="noopener";
+  a.innerHTML=`<span class="cup" aria-hidden="true">☕</span><span class="txt">${esc(SUPPORT.label)}</span>`;
+  a.title="Volts & Duty is free. If it helped you, you can buy me a coffee."; document.body.appendChild(a);
+}
 
 /* ---------- router ---------- */
 let app;

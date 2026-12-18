@@ -244,3 +244,10 @@ select.sel{width:100%;height:38px;border-radius:10px;border:1px solid var(--line
 }
 .pair .panel{margin-bottom:0}
 .pair{margin-bottom:14px}
+
+/* support button */
+.support{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#1a1205;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 28px rgba(245,165,36,.35);transition:transform .15s, box-shadow .15s}
+.support:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(245,165,36,.45)}
+.support .cup{font-size:18px}
+.support-ico{display:none;font-size:16px;text-decoration:none}
+@media (max-width:700px){.support{display:none}.support-ico{display:grid}}
