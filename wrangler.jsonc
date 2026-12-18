@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static-assets config for Volts & Duty (plain HTML/CSS/JS, no build step)
+  "name": "volts-and-duty",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}
