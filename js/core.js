@@ -40,7 +40,7 @@ const AREAS = [
   {k:"Q", name:"Power quality", color:"var(--aQ)", desc:"What switching does to the grid: harmonics, power factor and the limits that apply."}
 ];
 /* Support button: set SUPPORT.url to your Ko-fi or Buy Me a Coffee page to show it */
-const SUPPORT = {url:"", label:"Support Volts & Duty"};
+const SUPPORT = {url:"https://ko-fi.com/voltsandduty", label:"Support Volts & Duty"};
 const START = ["buck","boost","losses","pwm","harmonics","pv"];
 
 /* ---------- SVG line chart ---------- */
