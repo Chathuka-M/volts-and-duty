@@ -285,11 +285,28 @@ function about(){
 function wireHeader(){ const b=$("#themeBtn"); if(b) b.onclick=cycleTheme; supportBtn(); }
 function supportBtn(){
   if(!SUPPORT.url) return;
-  const r=$(".top-r"); if(r && !$(".support-ico",r)){ const i=document.createElement("a"); i.className="ico-btn support-ico"; i.href=SUPPORT.url; i.target="_blank"; i.rel="noopener"; i.setAttribute("aria-label",SUPPORT.label); i.textContent="☕"; r.prepend(i); }
+  const open=e=>{ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return; e.preventDefault(); supportModal(); };
+  const r=$(".top-r"); if(r && !$(".support-ico",r)){ const i=document.createElement("a"); i.className="ico-btn support-ico"; i.href=SUPPORT.url; i.target="_blank"; i.rel="noopener"; i.setAttribute("aria-label",SUPPORT.label); i.textContent="☕"; i.onclick=open; r.prepend(i); }
   if($(".support")) return;
   const a=document.createElement("a"); a.className="support"; a.href=SUPPORT.url; a.target="_blank"; a.rel="noopener";
   a.innerHTML=`<span class="cup" aria-hidden="true">☕</span><span class="txt">${esc(SUPPORT.label)}</span>`;
-  a.title="Volts & Duty is free. If it helped you, you can buy me a coffee."; document.body.appendChild(a);
+  a.title="Volts & Duty is free. If it helped you, you can buy me a coffee."; a.onclick=open; document.body.appendChild(a);
+}
+function supportModal(){
+  let m=$("#supportModal");
+  if(!m){
+    const embed=SUPPORT.url.replace(/\/?$/,"/")+"?hidefeed=true&widget=true&embed=true&preview=true";
+    m=document.createElement("div"); m.id="supportModal"; m.className="sm-back"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Support Volts & Duty");
+    m.innerHTML=`<div class="sm-box"><div class="sm-head"><b>☕ Support Volts &amp; Duty</b><button type="button" class="sm-x" aria-label="Close">✕</button></div>
+      <iframe src="${esc(embed)}" title="Support Volts &amp; Duty on Ko-fi" loading="lazy"></iframe>
+      <p class="sm-foot">Payments are handled securely by Ko-fi and PayPal. Trouble loading? <a href="${esc(SUPPORT.url)}" target="_blank" rel="noopener">Open on Ko-fi</a></p></div>`;
+    document.body.appendChild(m);
+    const close=()=>{ m.hidden=true; document.body.style.overflow=""; };
+    m.addEventListener("click",e=>{ if(e.target===m) close(); });
+    $(".sm-x",m).onclick=close;
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !m.hidden) close(); });
+  }
+  m.hidden=false; document.body.style.overflow="hidden"; $(".sm-x",m).focus();
 }
 
 /* ---------- router ---------- */
